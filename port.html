@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Godbless O. - Portfolio & Donations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        linear-gradient(rgba(30,22,5,0.65), rgba(30,22,5,0.75)),
+        url('../images/icon.jpg') no-repeat center center fixed;
+        background-size: cover;
+      color: #fff8e7;
+      overflow: hidden;
+    }
+    .container {
+      margin: auto;
+      height: 100vh;
+      width: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-color: rgba(34, 25, 0, 0.8);
+      border-radius: 15px;
+      padding: 40px 35px;
+      box-shadow: 0 0 30px 6px rgba(191,161,78,0.3);
+      position: relative;
+    }
+    h1, h2, h3 {
+      color: #ffd700;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+    p, li {
+      font-size: 1.15em;
+      line-height: 1.6;
+      color: #fff1b7;
+      margin-bottom: 15px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 10px; }
+
+    nav {
+      position: absolute;
+      top: 18px;
+      right: 25px;
+      display: flex;
+      gap: 12px;
+      z-index: 15;
+    }
+    nav button {
+      background: transparent;
+      border: 2px solid #bfa14e;
+      color: #ffd700;
+      padding: 8px 14px;
+      font-size: 1em;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      user-select: none;
+    }
+    nav button:hover,
+    nav button.active {
+      background: #ffd700;
+      color: #2a2300;
+    }
+    section {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(15px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: rgba(40, 36, 10, 0.85);
+      padding: 22px 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px 3px rgba(191,161,78,0.16);
+      max-width: 420px;
+    }
+    input, textarea {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 2px solid #bfa14e;
+      font-size: 1em;
+      font-family: inherit;
+      color: #856a01;
+      background: #fff8dc;
+      resize: none;
+      outline-offset: 2px;
+      outline-color: transparent;
+      transition: border-color 0.25s ease;
+    }
+    input:focus, textarea:focus {
+      border-color: #ffd700;
+    }
+    textarea { height: 110px; }
+    button[type="submit"] {
+      background: linear-gradient(90deg, #ffd700 60%, #dbac00 100%);
+      color: #3a2e00;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 1.05em;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    button[type="submit"]:hover {
+      background-color: #ffc901;
+    }
+    #donateForm {
+      display: flex;
+      gap: 12px;
+      max-width: 280px;
+      margin-top: 20px;
+    }
+    #donateForm input {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 1em;
+      border-radius: 7px;
+      border: 2px solid #bfa14e;
+      background: #fcf6de;
+      color: #8c7e07;
+      outline-offset: 2px;
+      outline-color: transparent;
+      transition: border-color 0.2s ease;
+    }
+    #donateForm input:focus {
+      border-color: #ffd700;
+    }
+    #donateForm button {
+      background: linear-gradient(90deg, #ffd700 70%, #d4aa00 100%);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-weight: 700;
+      color: #4b3e00;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease;
+    }
+    #donateForm button:hover {
+      background: #ffc700;
+    }
+    #msgDiv {
+      margin-top: 15px;
+      font-weight: 600;
+      font-size: 1.05em;
+      max-width: 420px;
+      word-break: break-word;
+    }
+    #msgDiv a {
+      color: #bfa14e;
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 45px;
+      text-align: center;
+      color: #ffeb99;
+      font-weight: 600;
+      user-select: none;
+    }
+    @media (max-width: 750px) {
+      .container {
+        max-width: 95vw;
+        padding: 30px 22px;
+      }
+      nav {
+        top: 12px;
+        right: 12px;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      form, #donateForm {
+        width: 100%;
+        max-width: none;
+      }
+      #donateForm input {
+        width: auto;
+      }
+    }
+    url{
+      font-size: 10px;
+
+    }
+  </style>
+</head>
+<body>
+      <a href="icon.html" class="icon"><img src="icon.jpg" style="width: 40px; border-radius: 45px; top: 5px;" class="iconp1" ></img></a>
+  
+  <div class="container">
+    <nav>
+      <button class="active" data-tab="about">About</button>
+      <button data-tab="support">Support Me</button>
+      <button data-tab="contact">Contact</button>
+      <button data-tab="info">Info</button>
+    </nav>
+
+    <section id="about" class="active">
+      <h1>Godbless O.</h1>
+      <h2>Web Developer & Mentor · Ghana (Age 15)</h2>
+      <p>Welcome to my personal portfolio site. I am passionate about empowering youth through web development, ethical hacking, and tech education.</p>
+      <ul>
+        <li><b>Founder:</b> <a href="homepage.html" target="_blank" rel="noopener">zedhub.com</a> – A platform for young Africans to learn coding and web skills.</li>
+        <li><b>Mentor:</b> Providing free training and mentorship to aspiring developers nationwide.</li>
+        <li><b>Technology stack:</b> HTML, CSS, JavaScript, Python, Node.js, Linux, and more.</li>
+        <li><b>Achievements:</b> Created multiple responsive web apps, led workshops, and contributed to open-source projects.</li>
+      </ul>
+      <p>My motto: <em>"Never be limited by others' limited imagination."</em></p>
+      <p>Ready to create the future with technology? Let’s connect!</p>
+    </section>
+
+    <section id="support">
+       <img src="hh.jpg" alt="10px" width="100px" style="border-radius: 30px; color: red;opacity: 40%;"
+    ></img>
+      <p style=" color: red; background-color: #ddb00b;opacity: 45%;">THIS PAGE IS STILL UNDER DEVELOPER'S CONSTROUCTION</p>
+      <h2>Support My Work 🙏</h2>
+      <p>If my work inspires you, please consider donating BTC. Your support helps me teach and grow <a href="homepage.html" target="_blank" rel="noopener">zedhub.com</a>.</p>
+      <form id="donateForm">
+        <input type="number" id="amount" min="0.0001" step="0.0001" placeholder="BTC Amount (e.g. 0.001)" required />
+        <button type="submit">Donate BTC</button>
+      </form>
+      <div id="msgDiv"></div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <div id="contactResponse" style="margin-top:15px; font-weight:600;"></div>
+      <br>
+      or if no response you can Email me on ironmxiden1@gmail.com
+    </section>
+
+    <section id="info">
+      <h2>Website Info</h2>
+      <p>Created: July 2025</p>
+      <p>Deployed on: July 2025</p>
+    </section>
+  
+    <footer>
+      &copy; 2025 Godbless O. | zedhub.com
+      <br>
+      
+    </footer>
+  </div>
+
+  <script>
+    // Tab handling
+    const tabs = document.querySelectorAll('nav button');
+    const sections = document.querySelectorAll('section');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        sections.forEach(sec => {
+          sec.classList.toggle('active', sec.id === target);
+        });
+      });
+    });
+
+    // Donation form submission
+    const donateForm = document.getElementById('donateForm');
+    const msgDiv = document.getElementById('msgDiv');
+    donateForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      msgDiv.textContent = '';
+      msgDiv.style.color = '';
+
+      let amount = parseFloat(document.getElementById('amount').value);
+      if (isNaN(amount) || amount <= 0) {
+        msgDiv.style.color = 'red';
+        msgDiv.textContent = 'Please enter a valid BTC amount.';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/donate', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ amount }),
+        });
+        const data = await response.json();
+
+        if (response.ok && data.ok) {
+          msgDiv.style.color = 'lightgreen';
+          msgDiv.innerHTML = 'Thank you! Please complete your payment: ';
+          const link = document.createElement('a');
+          link.href = data.payment_url;
+          link.textContent = 'Pay with Bitcoin';
+          link.target = '_blank';
+          msgDiv.appendChild(link);
+        } else {
+          msgDiv.style.color = 'red';
+          msgDiv.textContent = 'Payment creation failed: ' + (data.error || 'Unknown error');
+        }
+
+      } catch (err) {
+        msgDiv.style.color = 'green';
+        msgDiv.textContent = 'An error occurred: ' + 'Server not responding try aftter some short time' ;
+      }
+    });
+
+    // Simple contact form handler (frontend only)
+    const contactForm = document.getElementById('contactForm');
+    const contactResponse = document.getElementById('contactResponse');
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      contactResponse.textContent = 'Thank you for reaching out! I will get back to you soon.';
+      contactResponse.style.color = 'lightgreen';
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
+

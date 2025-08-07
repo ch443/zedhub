@@ -1,0 +1,184 @@
+:root {
+      --accent: #1a43b6;
+      --coding: #27ae60;
+      --hacking: #e67e22;
+      --webdev: #8e44ad;
+      --bg: #fff;
+    }
+    body { 
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .logo {
+      font-size: 2em;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+    .nav-links {
+      margin-top: 15px;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 14px;
+      font-size: 1.09em;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #ffd700;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.7em;
+      background: none;
+      border: none;
+      color: #fff;
+      position: absolute;
+      right: 22px;
+      top: 30px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 4.5vw 44px 4.5vw;
+    }
+
+    /* Profile Section */
+    .profile {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 22px 0;
+      flex-wrap: wrap;
+    }
+    .profile-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--accent);
+      background: #eee;
+    }
+    .profile-info h2 {
+      margin: 0 0 7px 0;
+      font-size: 1.4em;
+      color: var(--accent);
+    }
+    .profile-info p {
+      margin: 1px 0 7px 0;
+      font-size: 1em;
+    }
+    .profile-info a {
+      color: #0087ff;
+      text-decoration: none;
+    }
+    .profile-info a:hover {
+      text-decoration: underline;
+    }
+    /* Courses/Categories Section */
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin-top: 25px;
+    }
+    .card {
+      background: #f8fbff;
+      border-radius: 13px;
+      padding: 28px 20px 22px 20px;
+      min-height: 220px;
+      box-shadow: 0 4px 18px rgba(0, 0, 50, 0.09);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+      animation: fadeInUp 0.7s var(--delay, 0s) both;
+    }
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.35em;
+      margin-bottom: 9px;
+      font-weight: 700;
+    }
+    .card.coding { border-left: 5px solid var(--coding); }
+    .card.hacking { border-left: 5px solid var(--hacking);}
+    .card.webdev { border-left: 5px solid var(--webdev);}
+    .card:hover {
+      transform: translateY(-8px) scale(1.025);
+      box-shadow: 0 8px 28px rgba(34, 63, 115, 0.21);
+    }
+    .card ul {
+      margin: 9px 0 6px 14px;
+      padding: 0;
+      font-size: 1em;
+    }
+    .card a {
+      color: #fff;
+      background: var(--accent);
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 19px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-size: 1em;
+      transition: background 0.22s;
+    }
+    .card.coding a { background: var(--coding); }
+    .card.hacking a { background: var(--hacking);}
+    .card.webdev a { background: var(--webdev);}
+    .card a:hover {
+      filter: brightness(1.16);
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0;  transform: translateY(35px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 22px 8px 17px 8px;
+      background: #123184;
+      color: #fff;
+      font-size: 1.03em;
+      letter-spacing: 0.5px;
+      margin-top: 28px;
+    }
+    .footer-links a {
+      color: #ffd700;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* Responsive Nav and Layout */
+    @media (max-width: 750px) {
+      .profile {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+      }
+      .container {
+        padding: 12px 3vw 32px 3vw;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #153279;
+        position: absolute;
+        left: 0; right: 0;
+        top: 75px;
+        z-index: 120;
+        padding-bottom: 17px;
+        border-radius: 0 0 12px 12px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { margin: 13px 0; font-size: 1.13em;}
+      .menu-toggle { display: block;}
+    }

@@ -1,0 +1,43 @@
+  #moveButton {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    transition: top 0.3s ease, left 0.3s ease;
+    background-color: rgb(12, 12, 7);
+    color: gold;
+    border-radius: 15px;
+    font-size: x-large;
+    border: none;
+
+  }
+   html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        linear-gradient(rgba(30,22,5,0.65), rgba(30,22,5,0.75)),
+        url('../images/icon.jpg') no-repeat center center fixed;
+        background-size: cover;
+      color: #fff8e7;
+      overflow: hidden;
+    }
+     h1, h2, h3 {
+      text-align: center;
+      color: #ffd700;
+      margin-top: 200px;
+      margin-bottom: 15px;
+    }
+    p, li {
+      text-align: justify;
+      text-align: justify;
+      font-size: 1.15em;
+      line-height: 1.6;
+      color: #fff1b7;
+      margin-bottom: 15px;
+    }
+    
+    ul { padding-left: 20px; }
+    li { margin-bottom: 10px; }
+    button:hover{
+      cursor: pointer;
+
+    }

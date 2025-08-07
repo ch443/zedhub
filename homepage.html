@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ZedHub - Learn Hacking, Coding & Web Development</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="homepage.css">
+</head>
+<body> 
+
+  <header>
+    <div class="logo">ZedHub</div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav class="nav-links" id="nav-menu">
+      <a href="https://www.freecodecamp.org/learn/">Coding</a>
+      <a href="https://www.hacker101.com/">Hacking</a>
+      <a href="https://www.theodinproject.com/">Web Development</a>
+      <a href="port.html">Contact</a>
+    </nav>
+     </div>
+  </header>
+    <!-- Topics Section WITH Animation -->
+    <section class="topics">
+      <div class="card coding" style="--delay:0.05s" id="coding">
+        <h3>Coding</h3>
+        <ul>
+          <li>Learn Python, JavaScript &amp; more</li>
+          <li>Free interactive tutorials</li>
+          <li>Practice problems &amp; quizzes</li>
+        </ul>
+        <a href="https://www.freecodecamp.org/learn/" target="_blank">Start Coding</a>
+      </div>
+      <div class="card hacking" style="--delay:0.18s" id="hacking">
+        <h3>Hacking</h3>
+        <ul>
+          <li>Ethical hacking principles</li>
+          <li>Beginner CTFs &amp; labs</li>
+          <li>Security tools overviews</li>
+        </ul>
+        <a href="https://www.hacker101.com/" target="_blank">Learn Hacking</a>
+      </div>
+      <div class="card webdev" style="--delay:0.32s" id="webdev">
+        <h3>Web Development</h3>
+        <ul>
+          <li>Front-end &amp; back-end guides</li>
+          <li>HTML/CSS/JS projects</li>
+          <li>Deploy your first website</li>
+        </ul>
+        <a href="https://www.theodinproject.com/" target="_blank">Explore WebDev</a>
+      </div>
+    </section>
+    <!-- End Topics -->
+
+    <!-- Contact & Other Resources -->
+    <section id="contact" style="margin-top:47px;">
+      <div class="section-title" style="font-size:1.14em; color:#17336b;">Contact & Resources</div>
+      <p>
+        You can always <a href="port.html" style="color:#1a43b6;">email me</a> for help, or join our community on these platforms:
+      </p>
+      <p>
+        <a href="https://github.com/" target="_blank" style="color:#444;">GitHub</a> |
+        <a href="https://discord.com/" target="_blank" style="color:#5865f2;">Discord</a> |
+        <a href="https://twitter.com/" target="_blank" style="color:#1da1f2;">Twitter</a>
+      </p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      
+      <a href="port.html">Contact</a>|
+      <a href="#hacking">Home</a>|
+      <a href="port.html">About</a>
+    </div>
+    <div style="margin-top:12px; color:#ffe;">&copy; 2025 Godbless O. | ZedHub</div>
+  </footer>
+
+  <script>
+    // Responsive navigation menu
+    function toggleMenu() {
+      const nav = document.getElementById('nav-menu');
+      nav.classList.toggle('open');
+    }
+    // Close menu on click outside on mobile
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('header')) {
+        document.getElementById('nav-menu').classList.remove('open');
+      }
+    });
+    // Optional: Smooth scroll for links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="icon.css">
+<body>
+<button id="moveButton" onclick="
+alert('button clicked , thank you for viewing this page')
+">NEXT</button>
+
+<script>
+  const button = document.getElementById('moveButton');
+  const maxWidth = window.innerWidth - button.offsetWidth;
+  const maxHeight = window.innerHeight - button.offsetHeight;
+
+  button.addEventListener('mouseenter', () => {
+    const randomTop = Math.floor(Math.random() * maxHeight);
+    const randomLeft = Math.floor(Math.random() * maxWidth);
+
+
+    button.style.left = randomLeft + 'px';
+  });
+
+  
+</script>
+<section id="about" class="active">
+      <h1>Godbless O.</h1>
+      <h2>Web Developer & Mentor · Ghana (Age 15)</h2>
+      <p>Welcome to my personal portfolio site. I am passionate about empowering youth through web development, ethical hacking, and tech education.</p>
+      <ul>
+        <li><b>Founder:</b> <a href="/homepage.html" target="_blank" rel="noopener">zedhub.com</a> – A platform for young Africans to learn coding and web skills.</li>
+        <li><b>Mentor:</b> Providing free training and mentorship to aspiring developers nationwide.</li>
+        <li><b>Technology stack:</b> HTML, CSS, JavaScript, Python, Node.js, Linux, and more.</li>
+        <li><b>Achievements:</b> Created multiple responsive web apps, led workshops, and contributed to open-source projects.</li>
+      </ul>
+      <p>My motto: <em>"Never be limited by others' limited imagination."</em></p>
+      <p>Ready to create the future with technology? Let’s connect!</p>
+    </section>
+</body>
+</html>
